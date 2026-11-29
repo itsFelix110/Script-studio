@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17251f">
+  <meta name="description" content="Script Studio — organize e escreva seus roteiros.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Script Studio</title>
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="homeBtn" aria-label="Voltar à biblioteca"><span class="brand-mark">S</span><span>Script Studio</span></button>
+    <div class="top-actions">
+      <button class="icon-btn" id="installBtn" hidden>Instalar</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Alternar tema">☼</button>
+    </div>
+  </header>
+
+  <main id="libraryView" class="view">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">SEU ESPAÇO CRIATIVO</p>
+        <h1>Meus arquivos<span class="dot">.</span></h1>
+        <p class="muted">Organize suas ideias e transforme-as em histórias.</p>
+      </div>
+      <button class="primary" id="newScriptBtn">＋ Novo roteiro</button>
+    </section>
+
+    <div class="toolbar">
+      <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Pesquisar arquivos..." /></label>
+      <button class="secondary" id="newFolderBtn">＋ Pasta</button>
+    </div>
+    <div id="breadcrumbs" class="breadcrumbs"></div>
+    <section id="folderGrid" class="grid"></section>
+    <section id="scriptGrid" class="grid"></section>
+    <p id="emptyState" class="empty" hidden>Nada por aqui ainda. Crie uma pasta ou um roteiro!</p>
+  </main>
+
+  <main id="editorView" class="view" hidden>
+    <div class="editor-head">
+      <button class="secondary" id="backBtn">← Biblioteca</button>
+      <input id="scriptTitle" class="title-input" aria-label="Título do roteiro" placeholder="Título do roteiro">
+      <span id="saveStatus" class="save-status">Salvo</span>
+      <button class="primary" id="addTextBtn">＋ Texto</button>
+      <button class="secondary" id="addImageBtn">＋ Imagem</button>
+      <button class="secondary" id="boldBtn"><b>B</b></button>
+      <button class="secondary" id="headingBtn">H1</button>
+    </div>
+    <div class="canvas-wrap">
+      <div id="canvas" class="canvas" aria-label="Área de edição livre">
+        <div class="canvas-hint" id="canvasHint">Toque em “＋ Texto” ou “＋ Imagem” para começar.</div>
+      </div>
+    </div>
+    <input type="file" id="imagePicker" accept="image/*" hidden>
+  </main>
+
+  <input type="file" id="coverPicker" accept="image/*" hidden>
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card">
+      <h2 id="modalTitle">Criar</h2>
+      <input id="modalInput" class="modal-input" placeholder="Nome">
+      <div class="modal-actions"><button class="secondary" id="cancelModal">Cancelar</button><button class="primary" id="confirmModal">Criar</button></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
